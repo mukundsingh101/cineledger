@@ -1,0 +1,17 @@
+{
+  "name": "CineLedger — Global Film Archive",
+  "short_name": "CineLedger",
+  "description": "Clean personal ledger of 50,000+ world films with cloud sync and quarterly auto-updates.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

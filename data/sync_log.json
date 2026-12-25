@@ -1,0 +1,25 @@
+[
+  {
+    "syncedAt": "2026-12-25",
+    "cadence": "quarterly",
+    "newTotal": 305955,
+    "chunks": 7,
+    "effectiveMinVotes": 20,
+    "yearSpan": [
+      1874,
+      2026
+    ],
+    "tmdbEnriched": 0
+  },
+  {
+    "syncedAt": "2026-12-22",
+    "cadence": "quarterly",
+    "newTotal": 50000,
+    "effectiveMinVotes": 1115,
+    "yearSpan": [
+      1896,
+      2026
+    ],
+    "note": "Full 50,000 major global films built from official Dec 2026 IMDb datasets."
+  }
+]

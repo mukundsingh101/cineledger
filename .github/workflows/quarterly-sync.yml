@@ -1,0 +1,73 @@
+name: CineLedger Full Archive Auto-Sync
+
+on:
+  schedule:
+    # Quarterly sync (1st of Jan, Apr, Jul, Oct at 04:00 UTC)
+    - cron: '0 4 1 */3 *'
+    # To switch to MONTHLY updates, replace the line above with:
+    # - cron: '0 4 1 * *'
+  workflow_dispatch:
+    inputs:
+      min_votes:
+        description: 'Minimum IMDb votes floor (20 keeps ~280K-320K films)'
+        required: false
+        default: '20'
+      enrich_tmdb:
+        description: 'Optional: enrich up to N missing films via TMDB API per run'
+        required: false
+        default: '0'
+      cadence:
+        description: 'Update cadence label (monthly or quarterly)'
+        required: false
+        default: 'quarterly'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync 250,000+ global films in lightweight 50K chunks
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          PUSH_FLAG=""
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            PUSH_FLAG="--push-supabase"
+          fi
+          python3 scripts/sync_catalog.py \
+            --seed data/curated_seed.json \
+            --chunks-dir data/chunks \
+            --manifest-output data/manifest.json \
+            --stats-output data/catalog_stats.json \
+            --changelog data/sync_log.json \
+            --min-votes "${{ github.event.inputs.min_votes || '20' }}" \
+            --min-short-votes 2500 \
+            --chunk-size 50000 \
+            --max-titles 0 \
+            --enrich-tmdb "${{ github.event.inputs.enrich_tmdb || '0' }}" \
+            --cadence "${{ github.event.inputs.cadence || 'quarterly' }}" \
+            $PUSH_FLAG
+
+      - name: Commit updated chunked archive (personal ledger untouched)
+        run: |
+          git config user.name "cineledger-bot"
+          git config user.email "cineledger-bot@users.noreply.github.com"
+          git add data/manifest.json data/chunks data/catalog_stats.json data/sync_log.json
+          if git diff --cached --quiet; then
+            echo "Archive already up to date."
+          else
+            git commit -m "chore(catalog): automated ${{ github.event.inputs.cadence || 'quarterly' }} full archive sync ($(date -u +%Y-%m-%d))"
+            git push
+          fi

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "3.0",
+  "syncedAt": "2026-12-25",
+  "cadence": "quarterly",
+  "source": "IMDb official datasets",
+  "totalTitles": 305955,
+  "yearSpan": [
+    1874,
+    2026
+  ],
+  "effectiveMinVotes": 20,
+  "chunkSize": 50000,
+  "totalBytes": 45341906,
+  "chunks": [
+    {
+      "tier": 0,
+      "label": "Major Canon (1,136+ votes)",
+      "path": "./data/chunks/tier_0.json",
+      "count": 50000,
+      "minVotes": 1136,
+      "maxVotes": 3277698,
+      "bytes": 7673653
+    },
+    {
+      "tier": 1,
+      "label": "Archive Tier 2 (309\u20131,136 votes)",
+      "path": "./data/chunks/tier_1.json",
+      "count": 50000,
+      "minVotes": 309,
+      "maxVotes": 1136,
+      "bytes": 7510277
+    },
+    {
+      "tier": 2,
+      "label": "Archive Tier 3 (127\u2013309 votes)",
+      "path": "./data/chunks/tier_2.json",
+      "count": 50000,
+      "minVotes": 127,
+      "maxVotes": 309,
+      "bytes": 7440394
+    },
+    {
+      "tier": 3,
+      "label": "Archive Tier 4 (62\u2013127 votes)",
+      "path": "./data/chunks/tier_3.json",
+      "count": 50000,
+      "minVotes": 62,
+      "maxVotes": 127,
+      "bytes": 7361198
+    },
+    {
+      "tier": 4,
+      "label": "Archive Tier 5 (34\u201362 votes)",
+      "path": "./data/chunks/tier_4.json",
+      "count": 50000,
+      "minVotes": 34,
+      "maxVotes": 62,
+      "bytes": 7285682
+    },
+    {
+      "tier": 5,
+      "label": "Archive Tier 6 (21\u201334 votes)",
+      "path": "./data/chunks/tier_5.json",
+      "count": 50000,
+      "minVotes": 21,
+      "maxVotes": 34,
+      "bytes": 7218114
+    },
+    {
+      "tier": 6,
+      "label": "Archive Tier 7 (7\u201321 votes)",
+      "path": "./data/chunks/tier_6.json",
+      "count": 5955,
+      "minVotes": 7,
+      "maxVotes": 21,
+      "bytes": 852588
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cineledger.local/schema/catalog-entry.json",
+  "title": "CineLedger Catalog Entry",
+  "description": "Normalized immutable film record maintained by automated monthly/quarterly sync jobs. Personal watch history lives separately in user_ledger.json keyed by imdbId.",
+  "type": "object",
+  "required": ["imdbId", "title", "year", "type", "languages", "countries", "genres", "directors"],
+  "properties": {
+    "imdbId": { "type": "string", "pattern": "^tt[0-9]{7,10}$" },
+    "title": { "type": "string" },
+    "originalTitle": { "type": ["string", "null"] },
+    "year": { "type": "integer", "minimum": 1888, "maximum": 2100 },
+    "type": {
+      "type": "string",
+      "enum": ["Feature", "Documentary", "Short", "Animated", "Anthology", "Silent", "Hybrid"]
+    },
+    "runtime": { "type": ["integer", "null"], "minimum": 1 },
+    "languages": { "type": "array", "items": { "type": "string" } },
+    "countries": { "type": "array", "items": { "type": "string" } },
+    "region": {
+      "type": "string",
+      "enum": ["North America", "Europe", "East Asia", "South Asia", "Latin America", "Middle East & Africa", "Oceania", "Southeast Asia", "Global"]
+    },
+    "genres": { "type": "array", "items": { "type": "string" } },
+    "themes": { "type": "array", "items": { "type": "string" } },
+    "movement": { "type": ["string", "null"] },
+    "directors": { "type": "array", "items": { "type": "string" } },
+    "cinematographer": { "type": ["string", "null"] },
+    "imdbRating": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+    "imdbVotes": { "type": ["integer", "null"], "minimum": 0 },
+    "color": { "type": "string", "enum": ["Color", "B&W", "Mixed", "Unknown"] },
+    "aspectRatio": { "type": ["string", "null"] },
+    "awards": { "type": "array", "items": { "type": "string" } },
+    "updatedAt": { "type": "string", "format": "date" }
+  }
+}
