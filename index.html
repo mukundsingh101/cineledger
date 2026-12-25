@@ -625,7 +625,7 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:4px;">
           <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-            Load catalog_50k.compact.json
+            Load chunk / catalog JSON
             <input id="catalog-file-input" type="file" accept=".json,application/json" class="hidden" />
           </label>
           <button id="btn-refresh-catalog" class="btn btn-ghost btn-sm">Check Server for Newer Catalog</button>
@@ -953,11 +953,11 @@
       let payload = await idbGet(cacheKey);
       if (!payload || !Array.isArray(payload.rows)) {
         const res = await fetch(chunk.path, { cache: "default" });
-        if (!res.ok) return false;
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading ${chunk.path}`);
         payload = await res.json();
         await idbSet(cacheKey, payload);
       }
-      if (!payload || !Array.isArray(payload.rows)) return false;
+      if (!payload || !Array.isArray(payload.rows)) throw new Error(`Invalid chunk format: ${chunk.path}`);
       appendCatalogRows(payload.rows);
       loadedTiers.add(chunk.tier);
       if (!quiet) {
@@ -975,9 +975,13 @@
       if (!next) return;
       loadingChunk = true; updateDepthBar();
       try {
+        document.getElementById("depth-text").textContent = `Loading Tier ${next.tier + 1} (+${next.count.toLocaleString()} films)…`;
+        await new Promise(r => setTimeout(r, 16));
         await loadTierChunk(next, false);
         prefs.autoMaxTier = Math.max(prefs.autoMaxTier || 0, next.tier);
         saveLS(K_PREFS, prefs);
+      } catch (err) {
+        showToast(`Failed to load Tier ${next.tier + 1}: ${err.message}`);
       } finally {
         loadingChunk = false; updateDepthBar();
       }
@@ -990,6 +994,7 @@
         const remaining = archiveManifest.chunks.filter(c => !loadedTiers.has(c.tier));
         for (const chunk of remaining) {
           document.getElementById("depth-text").textContent = `Loading Tier ${chunk.tier + 1} of ${archiveManifest.chunks.length} (${catalog.length.toLocaleString()} films ready)…`;
+          await new Promise(r => setTimeout(r, 16));
           await loadTierChunk(chunk, true);
         }
         prefs.autoMaxTier = archiveManifest.chunks.length - 1;
@@ -997,6 +1002,10 @@
         populateFilters();
         render();
         showToast(`Full archive loaded! ${catalog.length.toLocaleString()} films ready & cached.`);
+      } catch (err) {
+        populateFilters();
+        render();
+        showToast(`Stopped while loading archive (${catalog.length.toLocaleString()} loaded): ${err.message}`);
       } finally {
         loadingChunk = false; updateDepthBar();
       }
@@ -2098,9 +2107,11 @@
 
       document.getElementById("banner-catalog-input").onchange = e => { if (e.target.files[0]) loadCatalogFile(e.target.files[0], null); };
       document.getElementById("catalog-file-input").onchange = e => { if (e.target.files[0]) loadCatalogFile(e.target.files[0], document.getElementById("catalog-msg")); };
+      document.getElementById("btn-load-next-tier").onclick = loadNextTier;
+      document.getElementById("btn-load-all-tiers").onclick = loadAllTiers;
       document.getElementById("btn-refresh-catalog").onclick = async () => {
         const ok = await checkServerCatalog(null, false);
-        showToast(ok ? "Refreshed latest catalog from server" : "No server catalog found at ./data/catalog_50k.compact.json");
+        showToast(ok ? "Refreshed latest catalog from server" : "No server catalog found at ./data/manifest.json");
       };
 
       // Supabase UI handlers
