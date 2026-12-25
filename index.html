@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#141416" />
-  <meta name="description" content="CineLedger — Personal 250,000+ global film archive and watch ledger with progressive chunk loading, quarterly IMDb auto-sync, Letterboxd import, and optional cloud sync." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="CineLedger — Personal 305,955-film global archive and watch ledger built for mobile and monthly IMDb auto-sync." />
   <title>CineLedger — Global Film Archive (250K+)</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -344,6 +345,10 @@
       .hide-sm { display: none !important; }
       .drawer { width: 100%; }
       .btn-label-sm { display: none; }
+      .tick-btn { width: 28px; height: 28px; }
+      .wl-btn { padding: 7px; }
+      th, td { padding: 9px 6px; }
+      .cell-title { min-width: 140px; }
     }
     @media (max-width: 480px) { .col-sm { display: none; } }
     @media (min-width: 641px) { .only-sm { display: none !important; } }
@@ -610,7 +615,7 @@
       <div class="section-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <strong style="font-size:13px;">Active Movie Catalog</strong>
-          <span id="sync-cadence-pill" class="pill pill-primary">Quarterly Auto-Sync</span>
+          <span id="sync-cadence-pill" class="pill pill-primary">Monthly Auto-Sync</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12px;" class="tabular">
           <span>Titles loaded: <strong id="sync-count">0</strong></span>
@@ -1454,7 +1459,7 @@
           <td class="col-md truncate" style="max-width:170px;font-size:12px;cursor:pointer;" data-open="${esc(m.imdbId)}">${esc(m.directors.join(", ") || "—")}</td>
           <td class="col-lg truncate" style="max-width:175px;font-size:12px;">${esc(m.countries[0] || m.region || "—")}${m.languages[0] ? ` <span class="muted">· ${esc(m.languages[0])}</span>` : ""}</td>
           <td class="col-xl truncate" style="max-width:210px;font-size:12px;">${m.type !== "Feature" ? `<span class="pill pill-muted" style="margin-right:4px;">${esc(m.type)}</span>` : ""}<span class="muted">${esc(m.genres.slice(0, 3).join(", "))}</span></td>
-          <td class="col-md right muted tabular" style="font-size:12px;">${fmtRuntime(m.runtime)}</td>
+          <td class="col-md right muted tabular" style="font-size:12px;white-space:nowrap;">${fmtRuntime(m.runtime)}</td>
           <td class="right tabular" style="font-size:12px;font-weight:600;">${m.imdbRating ? m.imdbRating.toFixed(1) : "—"}</td>
           <td class="col-lg right muted tabular" style="font-size:12px;">${fmtVotes(m.imdbVotes) || "—"}</td>
           <td class="right">

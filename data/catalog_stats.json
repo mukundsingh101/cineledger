@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.0",
   "syncedAt": "2026-12-25",
-  "cadence": "quarterly",
+  "cadence": "monthly",
   "source": "IMDb official datasets",
   "previousTotal": 0,
   "newTotal": 305955,

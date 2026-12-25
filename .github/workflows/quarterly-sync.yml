@@ -2,10 +2,8 @@ name: CineLedger Full Archive Auto-Sync
 
 on:
   schedule:
-    # Quarterly sync (1st of Jan, Apr, Jul, Oct at 04:00 UTC)
-    - cron: '0 4 1 */3 *'
-    # To switch to MONTHLY updates, replace the line above with:
-    # - cron: '0 4 1 * *'
+    # Monthly sync (1st of every month at 04:00 UTC)
+    - cron: '0 4 1 * *'
   workflow_dispatch:
     inputs:
       min_votes:
@@ -19,7 +17,7 @@ on:
       cadence:
         description: 'Update cadence label (monthly or quarterly)'
         required: false
-        default: 'quarterly'
+        default: 'monthly'
 
 permissions:
   contents: write
@@ -57,7 +55,7 @@ jobs:
             --chunk-size 50000 \
             --max-titles 0 \
             --enrich-tmdb "${{ github.event.inputs.enrich_tmdb || '0' }}" \
-            --cadence "${{ github.event.inputs.cadence || 'quarterly' }}" \
+            --cadence "${{ github.event.inputs.cadence || 'monthly' }}" \
             $PUSH_FLAG
 
       - name: Commit updated chunked archive (personal ledger untouched)
@@ -68,6 +66,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Archive already up to date."
           else
-            git commit -m "chore(catalog): automated ${{ github.event.inputs.cadence || 'quarterly' }} full archive sync ($(date -u +%Y-%m-%d))"
+            git commit -m "chore(catalog): automated ${{ github.event.inputs.cadence || 'monthly' }} full archive sync ($(date -u +%Y-%m-%d))"
             git push
           fi

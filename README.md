@@ -23,4 +23,4 @@ Instead of forcing a single giant download, CineLedger splits the catalog into *
 
 ## Automated Updates
 
-[`.github/workflows/quarterly-sync.yml`](.github/workflows/quarterly-sync.yml) runs automatically every quarter (**Jan 1, Apr 1, Jul 1, Oct 1**) via GitHub Actions. Change `'0 4 1 */3 *'` to `'0 4 1 * *'` in that file for monthly updates.
+[`.github/workflows/quarterly-sync.yml`](.github/workflows/quarterly-sync.yml) runs automatically **every month (1st of each month at 04:00 UTC)** via GitHub Actions to pull fresh IMDb ratings and newly released films.

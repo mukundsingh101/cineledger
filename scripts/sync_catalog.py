@@ -558,7 +558,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--max-titles", type=int, default=0, help="0 = keep all qualifying films")
     p.add_argument("--chunk-size", type=int, default=50000, help="Films per chunk file")
     p.add_argument("--enrich-tmdb", type=int, default=0)
-    p.add_argument("--cadence", choices=["monthly", "quarterly"], default="quarterly")
+    p.add_argument("--cadence", choices=["monthly", "quarterly"], default="monthly")
     p.add_argument("--include-adult", action="store_true")
     p.add_argument("--reuse-cache", action="store_true")
     p.add_argument("--push-supabase", action="store_true")
